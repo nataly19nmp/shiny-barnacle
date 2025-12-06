@@ -1,0 +1,1035 @@
+# Sitio Web Empresarial Completo - Naturaleza & Plantas
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenRoots - Sustratos, Suculentas y Macetas Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables de colores - Paleta solicitada */
+        :root {
+            --verde: #2D5A27;
+            --cafe: #8B7355;
+            --beige: #F5F1E8;
+            --blanco: #FFFFFF;
+            --cafe-claro: #A9926D;
+            --verde-claro: #4A7C3F;
+            --verde-oscuro: #1E3A1A;
+            --texto: #333333;
+            --texto-claro: #666666;
+            --sombra: rgba(0, 0, 0, 0.08);
+            --sombra-hover: rgba(0, 0, 0, 0.12);
+        }
+        
+        /* Reset y estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--beige);
+            color: var(--texto);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        h1, h2, h3, h4 {
+            color: var(--verde);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            line-height: 1.2;
+        }
+        
+        h2 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 3px;
+            background-color: var(--cafe);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        p {
+            margin-bottom: 15px;
+            color: var(--texto-claro);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--verde);
+            color: var(--blanco);
+            padding: 14px 32px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: var(--verde-claro);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px var(--sombra-hover);
+        }
+        
+        .btn-secondary {
+            background-color: var(--cafe);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--cafe-claro);
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--blanco);
+            box-shadow: 0 2px 15px var(--sombra);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--verde);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--cafe);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--texto);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--verde);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--verde);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--verde);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(45, 90, 39, 0.85), rgba(139, 115, 85, 0.8)), url('https://res.cloudinary.com/dda0ekays/image/upload/v1765035481/Abonos-organicos-vs-Abonos-quimicos-optimized_ph6epx.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--blanco);
+            text-align: center;
+            padding: 180px 0 100px;
+            margin-top: 80px;
+        }
+        
+        .hero h1 {
+            color: var(--blanco);
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--beige);
+        }
+        
+        /* Servicios - Carrusel */
+        .servicios {
+            background-color: var(--blanco);
+        }
+        
+        .carrusel-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px var(--sombra);
+        }
+        
+        .carrusel {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .carrusel-slide {
+            min-width: 100%;
+            padding: 0;
+            position: relative;
+        }
+        
+        .carrusel-slide img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .carrusel-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(45, 90, 39, 0.9), transparent);
+            color: var(--blanco);
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .carrusel-info h3 {
+            color: var(--blanco);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .carrusel-info p {
+            color: var(--beige);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .carrusel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(45, 90, 39, 0.8);
+            color: var(--blanco);
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .carrusel-btn:hover {
+            background-color: rgba(45, 90, 39, 0.95);
+            transform: translateY(-50%) scale(1.05);
+        }
+        
+        .carrusel-btn.prev {
+            left: 20px;
+        }
+        
+        .carrusel-btn.next {
+            right: 20px;
+        }
+        
+        .carrusel-indicadores {
+            display: flex;
+            justify-content: center;
+            margin-top: 25px;
+        }
+        
+        .indicador {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: var(--cafe-claro);
+            margin: 0 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .indicador.active {
+            background-color: var(--verde);
+            transform: scale(1.2);
+            border-color: var(--cafe);
+        }
+        
+        /* Calculadora */
+        .calculadora {
+            background-color: var(--beige);
+        }
+        
+        .calculadora-container {
+            background-color: var(--blanco);
+            border-radius: 12px;
+            padding: 50px;
+            box-shadow: 0 10px 30px var(--sombra);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .calculadora-intro {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .productos-calculadora {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .producto-item {
+            background-color: var(--beige);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .producto-item:hover {
+            border-color: var(--cafe);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px var(--sombra);
+        }
+        
+        .producto-item h3 {
+            color: var(--cafe);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .producto-item .precio {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--verde);
+            margin-bottom: 20px;
+        }
+        
+        .producto-item .descripcion {
+            flex-grow: 1;
+            margin-bottom: 20px;
+        }
+        
+        .cantidad-control {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 15px;
+        }
+        
+        .cantidad-btn {
+            width: 45px;
+            height: 45px;
+            background-color: var(--cafe);
+            color: var(--blanco);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+        
+        .cantidad-btn:hover {
+            background-color: var(--cafe-claro);
+            transform: scale(1.05);
+        }
+        
+        .cantidad-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .cantidad-input {
+            width: 70px;
+            height: 45px;
+            text-align: center;
+            border: 2px solid var(--cafe-claro);
+            border-radius: 6px;
+            margin: 0 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--verde);
+        }
+        
+        .subtotal {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--verde);
+            margin-top: 15px;
+        }
+        
+        .resultado-calculadora {
+            background-color: var(--beige);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+            text-align: center;
+            border: 2px solid var(--cafe-claro);
+        }
+        
+        .total {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--verde);
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .instrucciones {
+            font-size: 0.9rem;
+            color: var(--texto-claro);
+            margin-top: 10px;
+        }
+        
+        /* Formulario */
+        .formulario-contacto {
+            background-color: var(--blanco);
+        }
+        
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--beige);
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px var(--sombra);
+        }
+        
+        .form-intro {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--verde);
+        }
+        
+        .required {
+            color: #e74c3c;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            background-color: var(--blanco);
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--cafe);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(139, 115, 85, 0.2);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+        
+        .contador-caracteres {
+            text-align: right;
+            font-size: 0.9rem;
+            color: var(--texto-claro);
+            margin-top: 5px;
+        }
+        
+        .contador-caracteres.error {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: var(--texto-claro);
+        }
+        
+        /* Mensajes de confirmación */
+        .mensaje-exito, .mensaje-error {
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+        
+        .mensaje-exito {
+            background-color: rgba(46, 204, 113, 0.1);
+            color: #27ae60;
+            border: 1px solid #2ecc71;
+        }
+        
+        .mensaje-error {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+            border: 1px solid #e74c3c;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--verde);
+            color: var(--blanco);
+            padding: 70px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-logo i {
+            margin-right: 10px;
+            color: var(--cafe-claro);
+        }
+        
+        .footer-info p {
+            color: var(--beige);
+            margin-bottom: 15px;
+        }
+        
+        .footer-links h3, .footer-contacto h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--beige);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: var(--beige);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-links a i {
+            margin-right: 10px;
+            width: 20px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--cafe-claro);
+        }
+        
+        .footer-contacto p {
+            color: var(--beige);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-contacto i {
+            margin-right: 12px;
+            width: 20px;
+            color: var(--cafe-claro);
+        }
+        
+        .redes-sociales {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .red-social {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 15px;
+            color: var(--beige);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .red-social:hover {
+            background-color: var(--cafe);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--beige);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.4rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .carrusel-info {
+                padding: 20px;
+            }
+            
+            .calculadora-container, .form-container {
+                padding: 40px 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 20px;
+                display: none;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+                margin-left: 0;
+            }
+            
+            .menu-toggle {
+                display: block;
+                position: absolute;
+                top: 25px;
+                right: 20px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .carrusel-slide img {
+                height: 400px;
+            }
+            
+            .carrusel-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.1rem;
+            }
+            
+            .productos-calculadora {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 130px 0 60px;
+            }
+            
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            
+            .carrusel-slide img {
+                height: 300px;
+            }
+            
+            .carrusel-info h3 {
+                font-size: 1.4rem;
+            }
+            
+            .calculadora-container, .form-container {
+                padding: 30px 20px;
+            }
+            
+            .btn {
+                padding: 12px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header y Navegación -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo"><i class="fas fa-seedling"></i> GreenRoots</a>
+                <div class="menu-toggle" id="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#servicios">Nuestros Productos</a></li>
+                    <li><a href="#calculadora">Calculadora</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h1>Transforma tu Espacio con Naturaleza</h1>
+            <p>Ofrecemos productos premium para jardinería: sustratos especializados, suculentas únicas y macetas diseñadas para realzar la belleza de tus plantas. Todo lo que necesitas para tu espacio verde en un solo lugar.</p>
+            <a href="#servicios" class="btn">Descubre Nuestros Productos</a>
+        </div>
+    </section>
+
+    <!-- Servicios - Carrusel -->
+    <section class="servicios" id="servicios">
+        <div class="container">
+            <h2>Nuestros Productos Premium</h2>
+            <div class="carrusel-container">
+                <button class="carrusel-btn prev" id="prev-btn" aria-label="Imagen anterior">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carrusel-btn next" id="next-btn" aria-label="Siguiente imagen">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                
+                <div class="carrusel" id="carrusel">
+                    <!-- Las imágenes se cargarán dinámicamente con JavaScript -->
+                </div>
+                
+                <div class="carrusel-indicadores" id="indicadores">
+                    <!-- Los indicadores se generarán dinámicamente con JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculadora -->
+    <section class="calculadora" id="calculadora">
+        <div class="container">
+            <h2>Calcula tu Pedido</h2>
+            <div class="calculadora-container">
+                <div class="calculadora-intro">
+                    <p>Combina nuestros productos según tus necesidades. Ajusta las cantidades y calcula el total de tu pedido antes de contactarnos.</p>
+                </div>
+                
+                <div class="productos-calculadora">
+                    <!-- Producto 1: Sustratos -->
+                    <div class="producto-item">
+                        <h3>Sustratos para Plantas</h3>
+                        <div class="precio">$5,000 / kg</div>
+                        <p class="descripcion">Mezcla especializada de componentes orgánicos y minerales que proporcionan las condiciones óptimas para el crecimiento de tus plantas.</p>
+                        <div class="cantidad-control">
+                            <button class="cantidad-btn decrementar" data-producto="sustrato" aria-label="Reducir cantidad">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <input type="number" class="cantidad-input" id="sustrato-cantidad" value="0" min="0" aria-label="Cantidad de sustrato en kilogramos">
+                            <button class="cantidad-btn incrementar" data-producto="sustrato" aria-label="Aumentar cantidad">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <div class="subtotal" id="sustrato-subtotal">$0</div>
+                    </div>
+                    
+                    <!-- Producto 2: Suculentas -->
+                    <div class="producto-item">
+                        <h3>Suculentas Variadas</h3>
+                        <div class="precio">$10,000 / unidad</div>
+                        <p class="descripcion">Amplia selección de suculentas, desde variedades comunes hasta especies exóticas. Cada planta cultivada con cuidado y seleccionada por su salud.</p>
+                        <div class="cantidad-control">
+                            <button class="cantidad-btn decrementar" data-producto="suculenta" aria-label="Reducir cantidad">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <input type="number" class="cantidad-input" id="suculenta-cantidad" value="0" min="0" aria-label="Cantidad de suculentas">
+                            <button class="cantidad-btn incrementar" data-producto="suculenta" aria-label="Aumentar cantidad">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <div class="subtotal" id="suculenta-subtotal">$0</div>
+                    </div>
+                    
+                    <!-- Producto 3: Macetas -->
+                    <div class="producto-item">
+                        <h3>Macetas Diseñadas</h3>
+                        <div class="precio">$10,000 / unidad</div>
+                        <p class="descripcion">Fabricadas con materiales duraderos y sostenibles, diseñadas para complementar la belleza natural de tus plantas en cualquier espacio.</p>
+                        <div class="cantidad-control">
+                            <button class="cantidad-btn decrementar" data-producto="maceta" aria-label="Reducir cantidad">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <input type="number" class="cantidad-input" id="maceta-cantidad" value="0" min="0" aria-label="Cantidad de macetas">
+                            <button class="cantidad-btn incrementar" data-producto="maceta" aria-label="Aumentar cantidad">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <div class="subtotal" id="maceta-subtotal">$0</div>
+                    </div>
+                </div>
+                
+                <div class="resultado-calculadora">
+                    <h3>Total del Pedido</h3>
+                    <div class="total" id="total-pedido">$0</div>
+                    <p class="instrucciones">* Los precios están expresados en pesos colombianos (COP).</p>
+                    <p class="instrucciones">** Utiliza este total como referencia al contactarnos para tu pedido.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario de Contacto -->
+    <section class="formulario-contacto" id="contacto">
+        <div class="container">
+            <h2>Contáctanos para tu Pedido</h2>
+            
+            <div class="mensaje-exito" id="mensaje-exito">
+                <i class="fas fa-check-circle"></i> ¡Gracias por contactarnos! Hemos recibido tu mensaje y te responderemos en breve.
+            </div>
+            
+            <div class="mensaje-error" id="mensaje-error">
+                <i class="fas fa-exclamation-circle"></i> Ha ocurrido un error al enviar el mensaje. Por favor, inténtalo de nuevo.
+            </div>
+            
+            <div class="form-container">
+                <div class="form-intro">
+                    <p>Completa el formulario y nos pondremos en contacto contigo para gestionar tu pedido.</p>
+                </div>
+                
+                <form id="formulario-contacto">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo <span class="required">*</span></label>
+                        <input type="text" id="nombre" name="nombre" required placeholder="Ingresa tu nombre completo">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pais">País <span class="required">*</span></label>
+                        <select id="pais" name="pais" required>
+                            <option value="">Selecciona tu país</option>
+                            <option value="Colombia">Colombia</option>
+                            <option value="Argentina">Argentina</option>
+                            <option value="Chile">Chile</option>
+                            <option value="México">México</option>
+                            <option value="Perú">Perú</option>
+                            <option value="España">España</option>
+                            <option value="Estados Unidos">Estados Unidos</option>
+                            <option value="Ecuador">Ecuador</option>
+                            <option value="Venezuela">Venezuela</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="celular">Número de Celular <span class="required">*</span></label>
+                        <input type="tel" id="celular" name="celular" required placeholder="Ej: +57 300 123 4567">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="descripcion">Descripción de tu pedido o consulta <span class="required">*</span></label>
+                        <textarea id="descripcion" name="descripcion" maxlength="200" required placeholder="Describe tu pedido o consulta (máximo 200 caracteres)"></textarea>
+                        <div class="contador-caracteres" id="contador-caracteres">0/200 caracteres</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="total-calculadora">Total calculado (opcional)</label>
+                        <input type="text" id="total-calculadora" name="total-calculadora" readonly placeholder="Se actualizará automáticamente según la calculadora">
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn" style="width: 100%;">
+                            <i class="fas fa-paper-plane"></i> Enviar Consulta
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="form-footer">
+                    <p><i class="fas fa-shield-alt"></i> Tus datos están seguros con nosotros. No compartiremos tu información con terceros.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="footer-logo"><i class="fas fa-seedling"></i> GreenRoots</div>
+                    <p>Especialistas en productos para jardinería de alta calidad. Cultivamos belleza natural para tu hogar y espacio de trabajo desde hace más de 10 años.</p>
+                    <div class="redes-sociales">
+                        <a href="#" class="red-social" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="red-social" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="red-social" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#inicio"><i class="fas fa-home"></i> Inicio</a></li>
+                        <li><a href="#servicios"><i class="fas fa-leaf"></i> Nuestros Productos</a></li>
+                        <li><a href="#calculadora"><i class="fas fa-calculator"></i> Calculadora</a></li>
+                        <li><a href="#contacto"><i class="fas fa-envelope"></i> Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contacto">
+                    <h3>Información de Contacto</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Calle Jardín 123, Ciudad Verde, Colombia</p>
+                    <p><i class="fas fa-phone"></i> +57 300 123 4567</p>
+                    <p><i class="fas fa-envelope"></i> tareasnaty19@gmail.com</p>
+                    <p><i class="fas fa-clock"></i> Lunes a Viernes: 8:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 GreenRoots. Todos los derechos reservados. | Diseñado con <i class="fas fa-heart" style="color:#e74c3c;"></i> para amantes de las plantas</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Datos de las imágenes del carrusel desde Cloudinary
+        const imagenesCarrusel = [
+            {
+                url: "https://res.cloudinary.com/dda0ekays/image/upload/v1765035614/91qFY3-tD9L_simrsc.jpg",
+                titulo: "Sustratos Premium",
+                descripcion: "Mezclas especializadas para el crecimiento óptimo de todo tipo de plantas."
+            },
+            {
+                url: "https://res.cloudinary.com/dda0ekays/image/upload/v1765035522/VCG-13-Teja-05-scaled_juf0a2.jpg",
+                titulo: "Suculentas Exclusivas",
+                descripcion: "Variedades únicas y saludables listas para decorar cualquier espacio."
+            },
+            {
+                url: "https://res.cloudinary.com/dda0ekays/image/upload/v1765035520/Macetas-octagonales-ceramica_cftpdw.jpg",
+                titulo: "Macetas de Diseño",
+                descripcion: "Fabricadas con materiales sostenibles para realzar la belleza natural."
+            },
+            {
+                url: "https://res.cloudinary.com/dda0ekays/image/upload/v1765035481/Abonos-organicos-vs-Abonos-quimicos-optimized_ph6epx.jpg",
+                titulo: "Abonos Orgánicos",
+                descripcion: "Productos naturales para el cuidado y nutrición de tus plantas."
+            },
+            {
+                url: "https://res.cloudinary.com/dda0ekays/image/upload/v1765035347/71rGbayCEPL._AC_UF894_1000_QL80__ideuv3.jpg",
+                titulo: "Accesorios de Jardinería",
+                descripcion: "Herramientas y elementos complementarios para el cuidado de plantas."
+            }
